@@ -1,2 +1,87 @@
-# jarvis-soc-sentinel
-JARVIS-inspired Autonomous Cyber Defense and Intrusion Response Sentinel
+# 🛡️ J.A.R.V.I.S. SOC Sentinel
+
+> **Autonomous Cyber Defense & Intrusion Response System**  
+> *Inspired by Stark Industries Security Protocols*
+
+J.A.R.V.I.S. SOC Sentinel is a real-time honeypot surveillance and automated intrusion defense agent. It monitors decoy ports across your network perimeter, inspects incoming payloads for malicious signatures, alerts you with offline voice feedback, and automatically deploys native firewall rules (Windows Defender Firewall or Linux iptables) to neutralize threats.
+
+---
+
+## ✨ Features
+
+- **Decoy Honeypot Grid**: Listens on multiple customizable decoy ports (e.g. `4444`, `8080`, `2222`) to capture unauthorized scans and probes.
+- **Deep Payload Inspection**: Analyzes incoming byte streams in real-time to categorize threats:
+  - `LOW`: Stealth port scans and connection probes
+  - `MEDIUM`: Service interrogation and generic queries
+  - `HIGH`: Active exploitation attempts
+- **Voice Feedback Engine**: Integrated with `pyttsx3` for an offline J.A.R.V.I.S. voice experience that announces intrusions and defensive countermeasures.
+- **Active Firewall Enforcement**:
+  - **Windows**: Dynamically adds block rules using `netsh advfirewall`
+  - **Linux**: Enforces packet drops using `iptables`
+- **Interactive & Autonomous Modes**: Toggle between asking for manual authorization or auto-blocking attackers.
+- **Attack Simulation Suite**: Comes with a built-in attack simulator (`simulator.py`) to verify defense readiness.
+
+---
+
+## 🚀 Quickstart
+
+### 1. Clone the Repository
+```bash
+git clone https://github.com/kukrejaagirish/jarvis-soc-sentinel.git
+cd jarvis-soc-sentinel
+```
+
+### 2. Install Dependencies
+```bash
+pip install -r requirements.txt
+```
+
+### 3. Launch Sentinel
+> **Note**: Run your terminal as **Administrator** (Windows) or with **sudo** (Linux) to allow the sentinel to modify firewall rules.
+
+```bash
+python sentinel.py
+```
+
+---
+
+## 🎯 Testing with Threat Simulator
+
+Open a secondary terminal window and launch the simulator:
+
+```bash
+python simulator.py
+```
+
+Watch J.A.R.V.I.S. detect the intrusions, announce them over audio, and isolate the attack vector!
+
+---
+
+## ⚙️ Configuration (`config.py`)
+
+You can customize honeypot ports and behavior in `config.py`:
+
+```python
+DECOY_PORTS = [4444, 8080, 2222]
+AUTO_BLOCK = False  # Set to True for autonomous counter-strikes
+VOICE_ENABLED = True
+VOICE_RATE = 175
+LOG_FILE = "attacks.log"
+```
+
+---
+
+## 📜 Incident Audit Logs
+
+All events are recorded in `attacks.log` with timestamps, origin IPs, targeted ports, and payload snippets:
+
+```
+[2026-12-04 14:01:29] [SEVERITY: LOW] IP: 192.168.1.15 -> Port: 4444 | Payload: 
+[2026-12-04 14:01:30] [SEVERITY: HIGH] IP: 192.168.1.15 -> Port: 8080 | Payload: GET /../../etc/passwd HTTP/1.1
+```
+
+---
+
+## 👨‍💻 Author
+
+Created by [Girish Ramesh Kukreja](https://github.com/kukrejaagirish)
