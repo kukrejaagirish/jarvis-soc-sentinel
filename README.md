@@ -96,4 +96,5 @@ All events are recorded in `attacks.log` with timestamps, origin IPs, targeted p
 ## 👨‍💻 Author & Creator
 
 **Mr. Girish Ramesh Kukreja**  
-GitHub: [@kukrejaagirish](https://github.com/kukrejaagirish)
+GitHub: [@kukrejaagirish](https://github.com/kukrejaagirish)  
+LinkedIn: [Girish Ramesh Kukreja](https://www.linkedin.com/in/girish-ramesh-kukreja-a12b37365)
