@@ -7,6 +7,16 @@ J.A.R.V.I.S. SOC Sentinel is a real-time honeypot surveillance and automated int
 
 ---
 
+## 📸 Live Terminal Operations
+
+### J.A.R.V.I.S. Defense Grid & Intrusion Response
+![JARVIS Defense Grid](screenshots/sentinel_output.png)
+
+### Threat Simulator & Incident Audit Trail
+![Attack Simulator & Log Audit](screenshots/simulator_output.png)
+
+---
+
 ## ✨ Features
 
 - **Decoy Honeypot Grid**: Listens on multiple customizable decoy ports (e.g. `4444`, `8080`, `2222`) to capture unauthorized scans and probes.
@@ -76,12 +86,14 @@ LOG_FILE = "attacks.log"
 All events are recorded in `attacks.log` with timestamps, origin IPs, targeted ports, and payload snippets:
 
 ```
-[2026-12-04 14:01:29] [SEVERITY: LOW] IP: 192.168.1.15 -> Port: 4444 | Payload: 
-[2026-12-04 14:01:30] [SEVERITY: HIGH] IP: 192.168.1.15 -> Port: 8080 | Payload: GET /../../etc/passwd HTTP/1.1
+[2026-12-04 14:01:29] [SEVERITY: LOW]  IP: 192.168.1.15 -> Port: 4444 | Payload: Silent Port Scan Probe
+[2026-12-04 14:01:30] [SEVERITY: HIGH] IP: 192.168.1.15 -> Port: 8080 | Payload: Path Traversal Attack Signature
+[2026-12-04 14:01:32] [SEVERITY: HIGH] IP: 192.168.1.15 -> Port: 4444 | Payload: SQL Injection Attack Signature
 ```
 
 ---
 
-## 👨‍💻 Author
+## 👨‍💻 Author & Creator
 
-Created by [Girish Ramesh Kukreja](https://github.com/kukrejaagirish)
+**Mr. Girish Ramesh Kukreja**  
+GitHub: [@kukrejaagirish](https://github.com/kukrejaagirish)
