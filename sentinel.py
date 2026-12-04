@@ -8,6 +8,16 @@ import sys
 from datetime import datetime
 
 try:
+    import config
+except ImportError:
+    config = None
+
+try:
+    from notifier import JarvisNotifier
+except ImportError:
+    JarvisNotifier = None
+
+try:
     import pyttsx3
     HAS_VOICE = True
 except ImportError:
@@ -27,12 +37,12 @@ except ImportError:
 
 class JarvisVoice:
     def __init__(self, rate=170):
-        self.enabled = HAS_VOICE
+        self.enabled = HAS_VOICE and (getattr(config, "VOICE_ENABLED", True) if config else True)
         self.engine = None
         if self.enabled:
             try:
                 self.engine = pyttsx3.init()
-                self.engine.setProperty("rate", rate)
+                self.engine.setProperty("rate", getattr(config, "VOICE_RATE", rate) if config else rate)
             except Exception:
                 self.enabled = False
 
@@ -46,13 +56,14 @@ class JarvisVoice:
                 pass
 
 class JarvisSentinel:
-    def __init__(self, ports=None, auto_block=False, log_file="attacks.log"):
-        self.ports = ports or [4444, 8080]
-        self.auto_block = auto_block
-        self.log_file = log_file
+    def __init__(self, ports=None, auto_block=None, log_file=None):
+        self.ports = ports or (config.DECOY_PORTS if config else [4444, 8080, 2222])
+        self.auto_block = auto_block if auto_block is not None else (config.AUTO_BLOCK if config else False)
+        self.log_file = log_file or (config.LOG_FILE if config else "attacks.log")
         self.voice = JarvisVoice()
+        self.notifier = JarvisNotifier(config=config) if JarvisNotifier else None
         self.os_type = platform.system().lower()
-        self.running:
+        self.running = True
         self.blocked_ips = set()
 
     def log_event(self, ip, port, severity, payload):
@@ -121,10 +132,25 @@ class JarvisSentinel:
 
         self.voice.speak(f"Alert. Intruder detected on port {port}. Originating from {attacker_ip}.")
 
+        action_taken = "Logged"
         if self.auto_block:
-            self.block_ip(attacker_ip)
+            was_blocked = self.block_ip(attacker_ip)
+            action_taken = "Active Block Enforced" if was_blocked else "Block Attempted"
         else:
             print(f"{YELLOW}[?] Command Required: Block IP {attacker_ip}? (y/n): {RESET}", end="", flush=True)
+
+        # Dispatch multi-channel notifications
+        if self.notifier:
+            threat_payload = {
+                "ip": attacker_ip,
+                "port": port,
+                "severity": severity,
+                "desc": desc,
+                "payload": preview or "None",
+                "timestamp": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+                "action": action_taken
+            }
+            self.notifier.broadcast_threat(threat_payload)
 
         try:
             client.close()
@@ -147,7 +173,7 @@ class JarvisSentinel:
 
     def start(self):
         print(f"{CYAN}{'='*50}")
-        print(f"   J.A.R.V.I.S. CYBER DEFENSE SENTINEL v1.0")
+        print(f"   J.A.R.V.I.S. CYBER DEFENSE SENTINEL v1.2")
         print(f"   Stark Industries Threat Operations Center")
         print(f"{'='*50}{RESET}")
         self.voice.speak("J.A.R.V.I.S. defense protocols initialized. Perimeter surveillance active.")
@@ -167,4 +193,5 @@ class JarvisSentinel:
             self.voice.speak("Shutting down security perimeter. Goodbye, sir.")
 
 if __name__ == "__main__":
-    sentinel = JarvisSentinel(ports=[4444, 8080], auto_block=True)
+    sentinel = JarvisSentinel(auto_block=True)
+    sentinel.start()
