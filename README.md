@@ -10,10 +10,10 @@ J.A.R.V.I.S. SOC Sentinel is a real-time honeypot surveillance and automated int
 ## 📸 Live Terminal Operations
 
 ### J.A.R.V.I.S. Defense Grid & Intrusion Response
-![JARVIS Defense Grid](screenshots/sentinel_output.png)
+![JARVIS Defense Grid](https://airtap.ai/files/blob_3n9oYfeGG6CGC1IwHViQUBvwHf2h/sentinel_output.png)
 
 ### Threat Simulator & Incident Audit Trail
-![Attack Simulator & Log Audit](screenshots/simulator_output.png)
+![Attack Simulator & Log Audit](https://airtap.ai/files/blob_L4T9p20xyLfYnWbvQWMvE8KJVTFt/simulator_output_v2.png)
 
 ---
 
