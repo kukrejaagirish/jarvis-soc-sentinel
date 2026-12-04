@@ -3,7 +3,7 @@
 > **Autonomous Cyber Defense & Intrusion Response System**  
 > *Inspired by Stark Industries Security Protocols*
 
-J.A.R.V.I.S. SOC Sentinel is a real-time honeypot surveillance and automated intrusion defense agent. It monitors decoy ports across your network perimeter, inspects incoming payloads for malicious signatures, alerts you with offline voice feedback, and automatically deploys native firewall rules (Windows Defender Firewall or Linux iptables) to neutralize threats.
+J.A.R.V.I.S. SOC Sentinel is a real-time honeypot surveillance and automated intrusion defense agent. It monitors decoy ports across your network perimeter, inspects incoming payloads for malicious signatures, alerts you with offline voice feedback, dispatches instant multi-channel security alerts (Telegram, Discord, Slack), and automatically deploys native firewall rules (Windows Defender Firewall or Linux iptables) to neutralize threats.
 
 ---
 
@@ -24,6 +24,11 @@ J.A.R.V.I.S. SOC Sentinel is a real-time honeypot surveillance and automated int
   - `LOW`: Stealth port scans and connection probes
   - `MEDIUM`: Service interrogation and generic queries
   - `HIGH`: Active exploitation attempts
+- **Multi-Channel Alert Dispatcher (v1.2)**: Broadcasts real-time alerts with rich cards and attack metadata to:
+  - 📱 **Telegram Bot**: Instant mobile alerts
+  - 🎮 **Discord Webhook**: Color-coded embed cards
+  - 💬 **Slack Webhook**: Incident response team notifications
+  - 🌐 **Generic Webhooks**: Direct feed into external SIEM/SOAR platforms
 - **Voice Feedback Engine**: Integrated with `pyttsx3` for an offline J.A.R.V.I.S. voice experience that announces intrusions and defensive countermeasures.
 - **Active Firewall Enforcement**:
   - **Windows**: Dynamically adds block rules using `netsh advfirewall`
@@ -63,7 +68,7 @@ Open a secondary terminal window and launch the simulator:
 python simulator.py
 ```
 
-Watch J.A.R.V.I.S. detect the intrusions, announce them over audio, and isolate the attack vector!
+Watch J.A.R.V.I.S. detect the intrusions, announce them over audio, dispatch multi-channel alerts, and isolate the attack vector!
 
 ---
 
@@ -77,6 +82,22 @@ AUTO_BLOCK = False  # Set to True for autonomous counter-strikes
 VOICE_ENABLED = True
 VOICE_RATE = 175
 LOG_FILE = "attacks.log"
+
+# Multi-Channel Alert Configuration
+NOTIFICATIONS_ENABLED = True
+
+# Telegram
+TELEGRAM_ENABLED = False
+TELEGRAM_BOT_TOKEN = "YOUR_TELEGRAM_BOT_TOKEN"
+TELEGRAM_CHAT_ID = "YOUR_TELEGRAM_CHAT_ID"
+
+# Discord
+DISCORD_ENABLED = False
+DISCORD_WEBHOOK_URL = "YOUR_DISCORD_WEBHOOK_URL"
+
+# Slack
+SLACK_ENABLED = False
+SLACK_WEBHOOK_URL = "YOUR_SLACK_WEBHOOK_URL"
 ```
 
 ---
